@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Diziyou Altyazı Switch",
+  "version": "2.0.0",
+  "description": "diziyou.one üzerindeki Video.js CC menüsünde Command + Z ile Türkçe ve English arasında geçiş yapar.",
+  "action": {
+    "default_title": "Diziyou CC Switch — ⌘ + Z"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://diziyou.one/*",
+        "*://*.diziyou.one/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}

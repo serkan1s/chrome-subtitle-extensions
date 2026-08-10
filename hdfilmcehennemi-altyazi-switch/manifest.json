@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "HDFilmCehennemi Altyazı Switch",
+  "version": "1.2.0",
+  "description": "JW Player API ile sesi English yapar, Türkçe ve English altyazı arasında geçiş yapar ve odağı oynatıcıya döndürür.",
+  "action": {
+    "default_title": "HDFilmCehennemi CC Switch — ⌘ + Z"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://hdfilmcehennemi.nl/*",
+        "*://*.hdfilmcehennemi.nl/*",
+        "*://hdfilmcehennemi.mobi/*",
+        "*://*.hdfilmcehennemi.mobi/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "*://hdfilmcehennemi.mobi/*",
+        "*://*.hdfilmcehennemi.mobi/*"
+      ],
+      "js": [
+        "player-main.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true,
+      "world": "MAIN"
+    }
+  ]
+}
